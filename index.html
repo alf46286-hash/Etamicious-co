@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Etamicious&Co — Aneka Bakaran dan Gabin Ice Cream. Rasa lokal, pengalaman yang bikin nagih.">
+  <title>Etamicious&Co — Good Food, Good Mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Konfigurasi palet warna hangat dan tipografi Etamicious&Co
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#171717',
+            cream: '#f7f3ec',
+            paper: '#fffdf9',
+            orange: '#e76f32',
+            muted: '#77716a',
+            borderWarm: '#e7dfd4',
+            cardBorder: '#eee6dc',
+            artBg1: '#f0e5d8',
+            artBg2: '#eee9e0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Arial', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-orange selection:text-white">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-borderWarm">
+    <nav class="w-[min(1140px,92%)] mx-auto h-[74px] sm:h-[80px] flex items-center justify-between gap-3">
+      <a href="#" class="font-display font-black tracking-tighter text-[1.2rem] sm:text-[1.45rem] shrink-0">
+        ETAMICIOUS<span class="text-orange">&</span>CO.
+      </a>
+
+      <div class="flex items-center gap-4 sm:gap-7 text-[0.88rem] sm:text-[0.95rem] font-semibold">
+        <a href="#menu" class="hover:text-orange transition-colors py-2">Menu</a>
+        <a href="#cerita" class="hidden xs:inline-block sm:inline-block hover:text-orange transition-colors py-2">Cerita Kami</a>
+        <a href="#kontak" class="hover:text-orange transition-colors py-2">Kontak</a>
+        <button
+          type="button"
+          onclick="toggleCartDrawer(true)"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-white hover:bg-orange transition-colors text-xs sm:text-sm font-bold shadow-xs active:scale-95"
+        >
+          <span>Pesanan</span>
+          <span id="headerCartCount" class="bg-orange text-white text-[11px] font-black min-w-[20px] h-5 px-1.5 rounded-full grid place-items-center">
+            0
+          </span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="w-[min(1140px,92%)] mx-auto pt-10 pb-14 md:py-20 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
+      <div class="reveal visible">
+        <div class="text-[0.76rem] tracking-[3px] uppercase text-orange font-extrabold mb-4">
+          Good food · Good mood
+        </div>
+        <h1 class="font-display text-[clamp(3.1rem,6.8vw,5.9rem)] font-black leading-[0.95] tracking-[-2.5px] sm:tracking-[-4px] mb-5">
+          Rasa yang<br><span class="text-orange">bikin</span> cerita.
+        </h1>
+        <p class="text-[1.05rem] sm:text-[1.14rem] leading-[1.75] text-[#625d57] max-w-[520px]">
+          Selamat datang di <strong class="text-ink font-bold">Etamicious&Co</strong>. Temukan serunya menikmati aneka <strong class="text-ink font-semibold">Bakaran</strong> gurih berempah dan manis segarnya <strong class="text-ink font-semibold">Gabin Ice Cream</strong> dalam satu tempat.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 mt-8">
+          <a
+            href="#menu"
+            class="px-7 py-4 rounded-full font-display font-extrabold bg-ink text-white hover:bg-orange transition-all duration-300 shadow-sm hover:-translate-y-0.5 active:scale-95"
+          >
+            Jelajahi Menu
+          </a>
+          <a
+            href="#kontak"
+            class="px-7 py-4 rounded-full font-display font-extrabold border border-[#cfc5b8] bg-paper/70 hover:bg-paper hover:border-ink text-ink transition-all duration-300 active:scale-95"
+          >
+            Hubungi Kami
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual Editorial Card -->
+      <div class="reveal visible">
+        <div class="min-h-[380px] sm:min-h-[450px] rounded-[30px] bg-ink relative overflow-hidden p-7 sm:p-8 text-white flex flex-col justify-between shadow-lg group">
+          <div class="absolute w-[310px] h-[310px] sm:w-[350px] sm:h-[350px] rounded-full bg-orange -right-[45px] -top-[55px] transition-transform duration-700 group-hover:scale-105"></div>
+          <div class="absolute w-[210px] h-[210px] sm:w-[235px] sm:h-[235px] border-2 border-white/35 rounded-full right-[40px] sm:right-[55px] top-[55px] sm:top-[70px] transition-transform duration-700 group-hover:rotate-6"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold tracking-wide">
+              Rasa Lokal · Bikin Nagih
+            </span>
+            <span class="text-xs font-bold text-white/80">Etamicious&Co</span>
+          </div>
+
+          <div class="relative z-10 my-auto py-4 grid place-items-center select-none animate-float">
+            <div class="flex items-center justify-center text-[clamp(5.5rem,13vw,8.5rem)] drop-shadow-[0_18px_16px_rgba(0,0,0,0.45)]">
+              <span>🍢</span>
+              <span class="text-[clamp(4.5rem,11vw,7rem)] -ml-3 mt-6">🍦</span>
+            </div>
+          </div>
+
+          <div class="relative z-10 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+            <strong class="font-display text-[1.3rem] sm:text-[1.5rem] font-extrabold block leading-snug">
+              Local taste, lovely moments.
+            </strong>
+            <small class="text-[#d2ccc5] text-xs sm:text-sm block mt-1">
+              Etamicious&Co · Aneka Bakaran & Gabin Ice Cream
+            </small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 md:py-24">
+      <div class="w-[min(1140px,92%)] mx-auto">
+        <div class="reveal flex flex-col md:flex-row justify-between gap-5 md:items-end mb-10">
+          <div>
+            <div class="text-[0.76rem] tracking-[3px] uppercase text-orange font-extrabold">
+              Pilihan favorit
+            </div>
+            <h2 class="font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-black tracking-[-1.5px] md:tracking-[-2px] mt-2 leading-tight">
+              Menu andalan kami
+            </h2>
+          </div>
+          <p class="max-w-[440px] text-muted leading-[1.7] m-0 md:text-right">
+            Klik item atau atur jumlah porsi langsung pada kartu menu di bawah untuk menyusun pesanan WhatsApp Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- KARTU 1: ANEKA BAKARAN -->
+          <article class="reveal bg-paper border border-cardBorder rounded-[26px] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg transition-shadow duration-300">
+            <div>
+              <div class="h-[300px] sm:h-[340px] bg-artBg1 relative overflow-hidden group">
+                <button
+                  type="button"
+                  onclick="openPosterModal('bakaranPhoto', 'Bakso Bakar Etam — Aneka Bakaran Spesial')"
+                  aria-label="Perbesar poster Bakso Bakar Etam"
+                  class="w-full h-full block text-left cursor-zoom-in focus:outline-none"
+                >
+                  <img
+                    id="bakaranPhoto"
+                    src=""
+                    alt="Poster Bakso Bakar Etam — Aneka Bakaran Spesial dan daftar harga"
+                    onerror="handlePosterFallback(this, 'bakaran')"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  >
+                </button>
+                <span class="sr-only" aria-hidden="true">🍢</span>
+
+                <button
+                  type="button"
+                  onclick="openPosterModal('bakaranPhoto', 'Bakso Bakar Etam — Aneka Bakaran Spesial')"
+                  class="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper/90 hover:bg-white text-ink text-[11px] font-extrabold backdrop-blur-xs transition-colors shadow-xs"
+                >
+                  <span>🔍</span>
+                  <span>Perbesar Poster</span>
+                </button>
+
+                <!-- Tombol Ganti / Simpan Foto Permanen dari Galeri Perangkat -->
+                <label class="absolute bottom-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ink/85 hover:bg-orange text-white text-xs font-bold backdrop-blur-xs cursor-pointer transition-colors shadow-sm">
+                  <span>📷</span>
+                  <span>Ganti Foto</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="sr-only"
+                    onchange="handlePhotoUpload(event, 'bakaranPhoto', 'bakaran', 'Bakso Bakar Etam — Aneka Bakaran Spesial')"
+                  >
+                </label>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-[1.55rem] font-black tracking-tight">Aneka Bakaran</h3>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-orange bg-orange/10 px-3 py-1 rounded-full">
+                    6 Pilihan Item
+                  </span>
+                </div>
+                <p class="text-muted leading-[1.7] text-[0.95rem] mb-5">
+                  Pilihan tusukan bakaran gurih manis dengan bumbu meresap dan aroma bakaran sedap. Pilih item dan jumlah porsi:
+                </p>
+
+                <!-- Daftar Pilihan Item Bakaran -->
+                <div id="bakaranItemsList" class="space-y-2.5"></div>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-borderWarm/60 flex items-center justify-between gap-3">
+              <span class="text-xs text-muted">Klik + untuk menambah ke daftar pesanan</span>
+              <button
+                type="button"
+                onclick="toggleCartDrawer(true)"
+                class="px-4 py-2.5 rounded-full bg-ink hover:bg-orange text-white font-display font-extrabold text-xs transition-colors"
+              >
+                Cek Pesanan ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- KARTU 2: GABIN ICE CREAM -->
+          <article class="reveal bg-paper border border-cardBorder rounded-[26px] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg transition-shadow duration-300">
+            <div>
+              <div class="h-[300px] sm:h-[340px] bg-artBg2 relative overflow-hidden group">
+                <button
+                  type="button"
+                  onclick="openPosterModal('gabinPhoto', 'Etamicious Co. — Gabin Ice Cream')"
+                  aria-label="Perbesar poster Gabin Ice Cream"
+                  class="w-full h-full block text-left cursor-zoom-in focus:outline-none"
+                >
+                  <img
+                    id="gabinPhoto"
+                    src=""
+                    alt="Poster Etamicious Co. — Gabin Ice Cream varian Strawberry, Oreo, Coklat, dan Matcha"
+                    onerror="handlePosterFallback(this, 'gabin')"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  >
+                </button>
+                <span class="sr-only" aria-hidden="true">🍦</span>
+
+                <button
+                  type="button"
+                  onclick="openPosterModal('gabinPhoto', 'Etamicious Co. — Gabin Ice Cream')"
+                  class="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper/90 hover:bg-white text-ink text-[11px] font-extrabold backdrop-blur-xs transition-colors shadow-xs"
+                >
+                  <span>🔍</span>
+                  <span>Perbesar Poster</span>
+                </button>
+
+                <!-- Tombol Ganti / Simpan Foto Permanen dari Galeri Perangkat -->
+                <label class="absolute bottom-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ink/85 hover:bg-orange text-white text-xs font-bold backdrop-blur-xs cursor-pointer transition-colors shadow-sm">
+                  <span>📷</span>
+                  <span>Ganti Foto</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="sr-only"
+                    onchange="handlePhotoUpload(event, 'gabinPhoto', 'gabin', 'Etamicious Co. — Gabin Ice Cream')"
+                  >
+                </label>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-display text-[1.55rem] font-black tracking-tight">Gabin Ice Cream</h3>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-orange bg-orange/10 px-3 py-1 rounded-full">
+                    4 Varian Rasa
+                  </span>
+                </div>
+                <p class="text-muted leading-[1.7] text-[0.95rem] mb-5">
+                  Camilan manis dan creamy dengan perpaduan gabin renyah dan isian es krim lembut. Pilih varian favorit Anda:
+                </p>
+
+                <!-- Daftar Varian Rasa Gabin Ice Cream -->
+                <div id="gabinItemsList" class="space-y-2.5"></div>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-borderWarm/60 flex items-center justify-between gap-3">
+              <span class="text-xs text-muted">Dingin, creamy, dan praktis dibawa</span>
+              <button
+                type="button"
+                onclick="toggleCartDrawer(true)"
+                class="px-4 py-2.5 rounded-full bg-ink hover:bg-orange text-white font-display font-extrabold text-xs transition-colors"
+              >
+                Cek Pesanan ↗
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="cerita" class="bg-ink text-white py-20 md:py-24">
+      <div class="w-[min(1140px,92%)] mx-auto grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-6 md:gap-14 items-center reveal">
+        <div>
+          <div class="text-[0.76rem] tracking-[3px] uppercase text-[#f29a69] font-extrabold">
+            Tentang Etamicious&Co
+          </div>
+          <h2 class="font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-black tracking-[-1.5px] md:tracking-[-2px] mt-3 leading-tight max-w-[430px]">
+            Dibuat untuk momen yang lebih berasa.
+          </h2>
+        </div>
+        <p class="text-[#c9c3bc] leading-[1.85] text-[1.05rem] m-0">
+          Etamicious&Co menghadirkan camilan yang akrab di lidah dengan suasana yang hangat dan menyenangkan. Kami percaya makanan enak bukan hanya soal rasa, tetapi juga tentang cerita, kebersamaan, dan momen kecil yang jadi berkesan. Terima kasih sudah menjadi bagian dari perjalanan kami.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Callout Section -->
+    <section id="kontak" class="py-16 md:py-24">
+      <div class="w-[min(1140px,92%)] mx-auto reveal">
+        <div class="bg-orange text-white rounded-[28px] p-7 sm:p-11 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
+          <div>
+            <div class="text-[0.76rem] tracking-[3px] uppercase text-[#fff4eb] font-extrabold">
+              Yuk, mampir dan nikmati!
+            </div>
+            <h2 class="font-display text-[clamp(2rem,4vw,3.2rem)] font-black tracking-[-1.5px] md:tracking-[-2px] mt-2 mb-0 max-w-[600px] leading-tight">
+              Temukan favoritmu bersama Etamicious&Co.
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              id="calloutWaLink"
+              href="https://wa.me/6281257841840"
+              target="_blank"
+              rel="noopener"
+              class="px-6 py-4 rounded-full font-display font-extrabold bg-white text-ink whitespace-nowrap hover:bg-ink hover:text-white transition-colors shadow-xs"
+            >
+              Chat WhatsApp ↗
+            </a>
+            <button
+              type="button"
+              onclick="toggleCartDrawer(true)"
+              class="px-6 py-4 rounded-full font-display font-extrabold bg-ink/20 border border-white/40 text-white whitespace-nowrap hover:bg-ink/35 transition-colors"
+            >
+              Buka Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-9 border-t border-borderWarm text-muted text-[0.9rem]">
+    <div class="w-[min(1140px,92%)] mx-auto flex flex-col sm:flex-row justify-between gap-5 flex-wrap">
+      <div>
+        <strong class="font-display text-ink font-black">ETAMICIOUS&CO.</strong><br>
+        Good food, good mood.
+      </div>
+      <div class="leading-relaxed">
+        Instagram: <a href="https://instagram.com/bakso_bakar_etam" target="_blank" rel="noopener" class="text-ink font-semibold hover:text-orange transition-colors">@bakso_bakar_etam</a><br>
+        WhatsApp: <a href="https://wa.me/6281257841840" target="_blank" rel="noopener" class="text-ink font-semibold hover:text-orange transition-colors">0812-5784-1840</a>
+      </div>
+      <div class="sm:self-end">
+        © 2026 Etamicious&Co.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Panel Keranjang Pesanan Cepat (Slide-Over Drawer) -->
+  <div
+    id="cartBackdrop"
+    class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs transition-opacity"
+    onclick="if (event.target === this) toggleCartDrawer(false)"
+  >
+    <aside
+      id="cartPanel"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-paper border-l border-cardBorder shadow-2xl flex flex-col justify-between translate-x-full transition-transform duration-300"
+      aria-label="Ringkasan Pesanan"
+    >
+      <div class="p-6 border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <span class="text-[0.7rem] uppercase tracking-[2.5px] font-extrabold text-orange">Etamicious&Co</span>
+          <h3 class="font-display text-2xl font-black tracking-tight text-ink">Pesanan Cepat</h3>
+        </div>
+        <button
+          type="button"
+          onclick="toggleCartDrawer(false)"
+          aria-label="Tutup panel pesanan"
+          class="w-10 h-10 rounded-full bg-cream hover:bg-ink hover:text-white font-bold text-ink transition-colors grid place-items-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="cartSummaryList" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+
+      <div class="p-6 border-t border-borderWarm bg-cream/70 space-y-4">
+        <div id="cartSubtotalBox" class="hidden bg-paper border border-borderWarm rounded-2xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-muted block">Estimasi Subtotal Bakaran</span>
+            <span id="cartPortionNote" class="text-[11px] text-muted">Varian Gabin Ice Cream menyusul</span>
+          </div>
+          <strong id="cartSubtotalValue" class="font-display text-base font-black text-ink">Rp 0</strong>
+        </div>
+
+        <div>
+          <label for="orderNoteInput" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+            Catatan Pesanan (Opsional)
+          </label>
+          <textarea
+            id="orderNoteInput"
+            rows="2"
+            oninput="updateWhatsAppLinks()"
+            placeholder="Contoh: Pedas sedang, pisahkan saus..."
+            class="w-full rounded-2xl border border-borderWarm bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-orange"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="clearAllQuantities()"
+            class="px-4 py-3.5 rounded-full border border-[#cfc5b8] bg-paper hover:border-ink font-display font-bold text-xs text-ink transition-colors shrink-0"
+          >
+            Reset
+          </button>
+          <a
+            id="waOrderButton"
+            href="https://wa.me/6281257841840"
+            target="_blank"
+            rel="noopener"
+            class="flex-1 text-center px-5 py-3.5 rounded-full bg-orange hover:bg-ink text-white font-display font-extrabold text-sm transition-colors shadow-sm"
+          >
+            Pesan via WhatsApp ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Lightbox Poster Menu -->
+  <div
+    id="posterModalBackdrop"
+    class="fixed inset-0 z-50 hidden bg-ink/80 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center"
+    onclick="if (event.target === this) closePosterModal()"
+  >
+    <div class="bg-paper border border-cardBorder rounded-[28px] max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="px-6 py-4 border-b border-borderWarm flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[0.68rem] uppercase tracking-[2.5px] font-extrabold text-orange">Poster Menu Etamicious&Co</span>
+          <h3 id="posterModalTitle" class="font-display text-lg sm:text-xl font-black text-ink">Preview Poster</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closePosterModal()"
+          aria-label="Tutup pratinjau poster"
+          class="w-10 h-10 rounded-full bg-cream hover:bg-ink hover:text-white font-bold text-ink transition-colors grid place-items-center shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto bg-cream/60 flex items-center justify-center">
+        <img
+          id="posterModalImg"
+          src=""
+          alt="Preview Poster Menu"
+          class="max-h-[70vh] w-auto max-w-full rounded-2xl shadow-md object-contain bg-white"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div
+    id="toastBar"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
+  >
+    <span id="toastMessage">Pesanan diperbarui</span>
+  </div>
+
+  <script>
+    const WA_PHONE = '6281257841840';
+    const STORAGE_KEYS = {
+      bakaran: 'etamicious_permanent_photo_bakaran',
+      gabin: 'etamicious_permanent_photo_gabin',
+    };
+    const EMBEDDED_MENU_PHOTOS = {
+      bakaran: '422863.png',
+      gabin: '422480.png',
+    };
+
+    // Data menu sesuai poster & permintaan pengguna
+    const MENU_CATALOG = [
+      // Kategori Aneka Bakaran (harga resmi dari poster Bakso Bakar Etam)
+      { id: 'bakso-bakar', category: 'Aneka Bakaran', name: 'Bakso Bakar', price: 2500, emoji: '🍢', qty: 0 },
+      { id: 'usus-bakar', category: 'Aneka Bakaran', name: 'Usus Bakar', price: 2500, emoji: '🔥', qty: 0 },
+      { id: 'tahu-bakar', category: 'Aneka Bakaran', name: 'Tahu Bakar', price: 2500, emoji: '🟨', qty: 0 },
+      { id: 'tempe-bakar', category: 'Aneka Bakaran', name: 'Tempe Bakar', price: 2500, emoji: '🌾', qty: 0 },
+      { id: 'telur-bakar', category: 'Aneka Bakaran', name: 'Telur Bakar (Telur Puyuh)', price: 3000, emoji: '🥚', qty: 0 },
+      { id: 'kulit-bakar', category: 'Aneka Bakaran', name: 'Kulit Bakar', price: 3000, emoji: '🥩', qty: 0 },
+
+      // Kategori Gabin Ice Cream (4 varian rasa pada poster)
+      { id: 'gabin-strawberry', category: 'Gabin Ice Cream', name: 'Strawberry', price: null, emoji: '🍓', qty: 0 },
+      { id: 'gabin-oreo', category: 'Gabin Ice Cream', name: 'Oreo', price: null, emoji: '🍪', qty: 0 },
+      { id: 'gabin-coklat', category: 'Gabin Ice Cream', name: 'Coklat', price: null, emoji: '🍫', qty: 0 },
+      { id: 'gabin-matcha', category: 'Gabin Ice Cream', name: 'Matcha', price: null, emoji: '🍵', qty: 0 },
+    ];
+
+    let toastTimer = null;
+    const posterDataCache = {};
+
+    function formatRupiah(amount) {
+      return `Rp ${Number(amount || 0).toLocaleString('id-ID')}`;
+    }
+
+    function showToast(text) {
+      const bar = document.getElementById('toastBar');
+      const msg = document.getElementById('toastMessage');
+      msg.textContent = text;
+      bar.classList.remove('opacity-0', 'translate-y-3');
+      bar.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        bar.classList.remove('opacity-100', 'translate-y-0');
+        bar.classList.add('opacity-0', 'translate-y-3');
+      }, 2000);
+    }
+
+    // Poster permanen bawaan di dalam kode agar selalu tampil tanpa file eksternal
+    function createPermanentPosterDataUrl(type) {
+      if (posterDataCache[type]) return posterDataCache[type];
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 960;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = type === 'bakaran' ? '#faf2e6' : '#f9efe4';
+      ctx.fillRect(0, 0, 720, 960);
+
+      // Header pita hangat
+      ctx.fillStyle = type === 'bakaran' ? '#6b1912' : '#4a2511';
+      ctx.beginPath();
+      ctx.roundRect(48, 48, 624, 150, 28);
+      ctx.fill();
+
+      ctx.fillStyle = '#fffdf9';
+      ctx.font = 'bold 42px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(type === 'bakaran' ? 'Bakso Bakar Etam' : 'Etamicious Co.', 360, 115);
+
+      ctx.fillStyle = '#f5b87a';
+      ctx.font = 'bold 24px Arial, sans-serif';
+      ctx.fillText(type === 'bakaran' ? 'Aneka Bakaran Spesial' : 'Gabin Ice Cream', 360, 162);
+
+      // Daftar menu / varian pada poster permanen
+      ctx.fillStyle = '#fffdf9';
+      ctx.beginPath();
+      ctx.roundRect(64, 235, 592, 540, 28);
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      const rows = type === 'bakaran'
+        ? [
+            ['Bakso Bakar', 'Rp 2.500'],
+            ['Usus Bakar', 'Rp 2.500'],
+            ['Tahu Bakar', 'Rp 2.500'],
+            ['Tempe Bakar', 'Rp 2.500'],
+            ['Telur Bakar (Telur Puyuh)', 'Rp 3.000'],
+            ['Kulit Bakar', 'Rp 3.000'],
+          ]
+        : [
+            ['Strawberry', 'Creamy'],
+            ['Oreo', 'Creamy'],
+            ['Coklat', 'Creamy'],
+            ['Matcha', 'Creamy'],
+          ];
+
+      rows.forEach(([label, rightText], idx) => {
+        const y = 305 + idx * 76;
+        ctx.fillStyle = '#171717';
+        ctx.font = 'bold 26px Arial, sans-serif';
+        ctx.fillText(label, 98, y);
+
+        ctx.fillStyle = '#e76f32';
+        ctx.font = 'bold 24px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(rightText, 622, y);
+        ctx.textAlign = 'left';
+      });
+
+      ctx.fillStyle = '#77716a';
+      ctx.font = '20px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        'Foto Menu Permanen Etamicious&Co · Tersimpan Otomatis',
+        360,
+        850
+      );
+
+      const dataUrl = canvas.toDataURL('image/png');
+      posterDataCache[type] = dataUrl;
+      return dataUrl;
+    }
+
+    // Muat foto permanen tersimpan di localStorage atau gunakan poster permanen bawaan
+    function initPermanentMenuPhotos() {
+      const configs = [
+        { imgId: 'bakaranPhoto', type: 'bakaran' },
+        { imgId: 'gabinPhoto', type: 'gabin' },
+      ];
+
+      configs.forEach(({ imgId, type }) => {
+        const img = document.getElementById(imgId);
+        if (!img) return;
+
+        let savedPhoto = null;
+        try {
+          savedPhoto = localStorage.getItem(STORAGE_KEYS[type]);
+        } catch (_) {
+          savedPhoto = null;
+        }
+
+        img.src = savedPhoto || EMBEDDED_MENU_PHOTOS[type] || createPermanentPosterDataUrl(type);
+      });
+    }
+
+    function handlePosterFallback(imgEl, type) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+      imgEl.dataset.fallbackApplied = 'true';
+      imgEl.src = createPermanentPosterDataUrl(type);
+    }
+
+    // Kompres & simpan foto pilihan pengguna secara permanen ke localStorage
+    function compressImageToDataUrl(dataUrl, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve) => {
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const scale = Math.min(1, maxWidth / tempImg.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(tempImg.width * scale));
+          canvas.height = Math.max(1, Math.round(tempImg.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        tempImg.onerror = () => resolve(dataUrl);
+        tempImg.src = dataUrl;
+      });
+    }
+
+    function handlePhotoUpload(event, imgId, type, labelTitle) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const compressedUrl = await compressImageToDataUrl(e.target.result);
+        const img = document.getElementById(imgId);
+        if (img) {
+          img.src = compressedUrl;
+          img.dataset.fallbackApplied = 'true';
+          if (labelTitle) {
+            img.alt = labelTitle;
+          }
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEYS[type], compressedUrl);
+          showToast('Foto menu tersimpan permanen');
+        } catch (_) {
+          showToast('Foto menu dipasang untuk sesi ini');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Lightbox untuk memperbesar poster menu agar mudah dibaca
+    function openPosterModal(imgId, titleText) {
+      const sourceImg = document.getElementById(imgId);
+      const modal = document.getElementById('posterModalBackdrop');
+      const modalImg = document.getElementById('posterModalImg');
+      const modalTitle = document.getElementById('posterModalTitle');
+
+      if (!sourceImg || !modal || !modalImg || !modalTitle) return;
+      modalImg.src = sourceImg.currentSrc || sourceImg.src;
+      modalImg.alt = sourceImg.alt || titleText;
+      modalTitle.textContent = titleText;
+      modal.classList.remove('hidden');
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById('posterModalBackdrop');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // Render daftar item pada kedua kartu menu
+    function renderMenuItems() {
+      const bakaranContainer = document.getElementById('bakaranItemsList');
+      const gabinContainer = document.getElementById('gabinItemsList');
+
+      const buildRow = (item) => {
+        const isSelected = item.qty > 0;
+        const badgeText = item.price !== null
+          ? `<span class="text-xs font-extrabold text-orange bg-paper border border-borderWarm px-2.5 py-0.5 rounded-full">${formatRupiah(item.price)}</span>`
+          : `<span class="text-[11px] font-bold text-muted bg-paper border border-borderWarm px-2.5 py-0.5 rounded-full">Varian</span>`;
+
+        return `
+          <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-colors ${
+            isSelected
+              ? 'bg-orange/10 border-orange/50'
+              : 'bg-cream border-borderWarm hover:border-ink/30'
+          }">
+            <button
+              type="button"
+              onclick="changeQuantity('${item.id}', 1)"
+              class="flex items-center justify-between gap-2 text-left flex-1 py-0.5 min-w-0"
+            >
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg leading-none shrink-0">${item.emoji}</span>
+                <span class="font-display font-bold text-sm text-ink truncate">${item.name}</span>
+              </span>
+              <span class="shrink-0">${badgeText}</span>
+            </button>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                item.qty > 0
+                  ? `
+                    <button
+                      type="button"
+                      onclick="changeQuantity('${item.id}', -1)"
+                      aria-label="Kurangi ${item.name}"
+                      class="w-7 h-7 rounded-full bg-paper border border-borderWarm hover:bg-ink hover:text-white font-extrabold text-sm text-ink transition-colors grid place-items-center"
+                    >−</button>
+                    <span class="min-w-[22px] text-center font-black text-sm text-ink">${item.qty}</span>
+                  `
+                  : ''
+              }
+              <button
+                type="button"
+                onclick="changeQuantity('${item.id}', 1)"
+                aria-label="Tambah ${item.name}"
+                class="px-3 h-7 rounded-full ${
+                  item.qty > 0
+                    ? 'bg-ink text-white hover:bg-orange'
+                    : 'bg-paper border border-borderWarm text-ink hover:bg-orange hover:text-white hover:border-orange'
+                } font-extrabold text-xs transition-colors grid place-items-center"
+              >
+                ${item.qty > 0 ? '+' : '+ Pilih'}
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      bakaranContainer.innerHTML = MENU_CATALOG
+        .filter((item) => item.category === 'Aneka Bakaran')
+        .map(buildRow)
+        .join('');
+
+      gabinContainer.innerHTML = MENU_CATALOG
+        .filter((item) => item.category === 'Gabin Ice Cream')
+        .map(buildRow)
+        .join('');
+    }
+
+    // Ubah jumlah porsi item
+    function changeQuantity(id, delta) {
+      const target = MENU_CATALOG.find((item) => item.id === id);
+      if (!target) return;
+
+      const nextQty = Math.max(0, target.qty + delta);
+      if (delta > 0 && target.qty === 0) {
+        showToast(`${target.name} ditambahkan`);
+      }
+      target.qty = nextQty;
+
+      renderMenuItems();
+      renderCartSummary();
+      updateWhatsAppLinks();
+    }
+
+    function clearAllQuantities() {
+      MENU_CATALOG.forEach((item) => {
+        item.qty = 0;
+      });
+      renderMenuItems();
+      renderCartSummary();
+      updateWhatsAppLinks();
+      showToast('Daftar pesanan direset');
+    }
+
+    // Render ringkasan di panel slide-over
+    function renderCartSummary() {
+      const listEl = document.getElementById('cartSummaryList');
+      const countEl = document.getElementById('headerCartCount');
+      const subtotalBox = document.getElementById('cartSubtotalBox');
+      const subtotalValue = document.getElementById('cartSubtotalValue');
+      const portionNote = document.getElementById('cartPortionNote');
+      const selected = MENU_CATALOG.filter((item) => item.qty > 0);
+      const totalPortions = selected.reduce((sum, item) => sum + item.qty, 0);
+
+      countEl.textContent = totalPortions;
+
+      if (selected.length === 0) {
+        subtotalBox.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="h-full min-h-[240px] flex flex-col items-center justify-center text-center px-4">
+            <span class="text-4xl mb-3">🛒</span>
+            <h4 class="font-display font-extrabold text-base text-ink mb-1">Belum ada item dipilih</h4>
+            <p class="text-xs text-muted max-w-[260px] leading-relaxed">
+              Pilih item Aneka Bakaran atau varian Gabin Ice Cream di halaman menu untuk menyusun pesanan Anda.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const bakaranSubtotal = selected
+        .filter((item) => item.price !== null)
+        .reduce((sum, item) => sum + item.price * item.qty, 0);
+      const hasGabin = selected.some((item) => item.price === null);
+
+      subtotalBox.classList.remove('hidden');
+      subtotalValue.textContent = formatRupiah(bakaranSubtotal);
+      portionNote.textContent = hasGabin
+        ? `Total ${totalPortions} porsi · Termasuk varian Gabin Ice Cream`
+        : `Total ${totalPortions} tusuk/porsi Bakaran`;
+
+      listEl.innerHTML = selected
+        .map((item) => {
+          const itemTotalText = item.price !== null
+            ? formatRupiah(item.price * item.qty)
+            : 'Varian Rasa';
+
+          return `
+            <div class="bg-cream border border-borderWarm rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-paper border border-cardBorder grid place-items-center text-xl shrink-0">
+                  ${item.emoji}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-display font-extrabold text-sm text-ink truncate">${item.name}</div>
+                  <div class="text-[11px] text-muted">${item.category} · ${item.qty} porsi · <span class="font-bold text-orange">${itemTotalText}</span></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="changeQuantity('${item.id}', -1)"
+                  class="w-7 h-7 rounded-full bg-paper border border-borderWarm hover:bg-orange hover:text-white font-extrabold text-sm grid place-items-center transition-colors"
+                >−</button>
+                <span class="w-5 text-center font-black text-sm">${item.qty}</span>
+                <button
+                  type="button"
+                  onclick="changeQuantity('${item.id}', 1)"
+                  class="w-7 h-7 rounded-full bg-paper border border-borderWarm hover:bg-orange hover:text-white font-extrabold text-sm grid place-items-center transition-colors"
+                >+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Susun pesan WhatsApp otomatis
+    function updateWhatsAppLinks() {
+      const selected = MENU_CATALOG.filter((item) => item.qty > 0);
+      const noteInput = document.getElementById('orderNoteInput');
+      const note = noteInput ? (noteInput.value || '').trim() : '';
+
+      let message = 'Halo Etamicious&Co! Saya mau pesan:\n';
+      if (selected.length > 0) {
+        let bakaranSubtotal = 0;
+        selected.forEach((item) => {
+          if (item.price !== null) {
+            const sub = item.price * item.qty;
+            bakaranSubtotal += sub;
+            message += `• ${item.name} (${item.category}) — ${item.qty} x ${formatRupiah(item.price)} = ${formatRupiah(sub)}\n`;
+          } else {
+            message += `• Gabin Ice Cream Varian ${item.name} — ${item.qty} porsi\n`;
+          }
+        });
+        if (bakaranSubtotal > 0) {
+          message += `\nEstimasi Subtotal Bakaran: ${formatRupiah(bakaranSubtotal)}\n`;
+        }
+      } else {
+        message += '• (Ingin tanya menu Aneka Bakaran & Gabin Ice Cream)\n';
+      }
+
+      if (note) {
+        message += `\nCatatan: ${note}\n`;
+      }
+      message += '\nTerima kasih!';
+
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+      const waOrderButton = document.getElementById('waOrderButton');
+      const calloutWaLink = document.getElementById('calloutWaLink');
+      if (waOrderButton) waOrderButton.href = waUrl;
+      if (calloutWaLink) calloutWaLink.href = waUrl;
+    }
+
+    // Buka / tutup panel pesanan cepat
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+
+      if (open) {
+        renderCartSummary();
+        updateWhatsAppLinks();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          panel.classList.remove('translate-x-full');
+          panel.classList.add('translate-x-0');
+        });
+      } else {
+        panel.classList.remove('translate-x-0');
+        panel.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 260);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePosterModal();
+        toggleCartDrawer(false);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initPermanentMenuPhotos();
+      renderMenuItems();
+      renderCartSummary();
+      updateWhatsAppLinks();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
